@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImgFixer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>ImgFixer</h1>
+    
+    <!-- Upload Section -->
+    <div id="uploadSection">
+      <input type="file" id="fileInput" accept="image/*,.jpg,.jpeg,.png,.gif,.bmp,.webp,.svg,.tiff,.tif,.ico,.avif" style="display: none;">
+      <button id="uploadBtn" class="btn btn-primary">Upload Image</button>
+      <p class="help-text">Upload an image to start editing</p>
+      <p class="help-text small">Supports: JPG, PNG, GIF, BMP, WebP, SVG, TIFF, ICO, AVIF</p>
+    </div>
+
+    <!-- Preview Section -->
+    <div id="previewSection" style="display: none;">
+      <div class="preview-wrapper">
+        <div class="preview-container">
+          <div id="processedBadge" class="processed-badge" style="display: none;">
+            <span class="badge-icon">✓</span> Processed
+          </div>
+          <canvas id="canvas"></canvas>
+        </div>
+        <div id="imageInfo" class="image-info">
+          <div class="info-item">
+            <span class="info-label">Dimensions:</span>
+            <span id="currentDimensions" class="info-value">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">File Size:</span>
+            <span id="currentSize" class="info-value">-</span>
+          </div>
+          <div id="originalInfo" class="original-info" style="display: none;">
+            <span class="info-label">Original:</span>
+            <span id="originalDimensions" class="info-value-small">-</span>
+            <span class="info-separator">•</span>
+            <span id="originalSize" class="info-value-small">-</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Control Panel -->
+      <div class="controls">
+        <!-- Dimensions -->
+        <div class="control-group">
+          <h3>Dimensions</h3>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="widthInput">Width (px)</label>
+              <input type="number" id="widthInput" min="1" class="input-field">
+            </div>
+            <div class="input-group">
+              <label for="heightInput">Height (px)</label>
+              <input type="number" id="heightInput" min="1" class="input-field">
+            </div>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="lockAspectRatio" checked>
+            <label for="lockAspectRatio">Lock Aspect Ratio</label>
+          </div>
+        </div>
+
+        <!-- Format & Quality -->
+        <div class="control-group">
+          <h3>Format</h3>
+          <select id="formatSelect" class="input-field">
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+            <option value="image/gif">GIF</option>
+            <option value="image/bmp">BMP</option>
+            <option value="image/tiff">TIFF</option>
+            <option value="image/x-icon">ICO</option>
+            <option value="image/avif">AVIF</option>
+          </select>
+          <p class="help-text small" style="color: #7f8c8d; margin-top: 4px;">
+            All formats supported for input and output
+          </p>
+        </div>
+
+        <div class="control-group" id="qualityGroup">
+          <h3>Quality</h3>
+          <div class="slider-container">
+            <input type="range" id="qualitySlider" min="1" max="100" value="90" class="slider">
+            <span id="qualityValue">90%</span>
+          </div>
+          <p class="help-text small">Ignored if target size is set</p>
+        </div>
+
+        <!-- File Size Optimization -->
+        <div class="control-group">
+          <h3>Target Size (Optional)</h3>
+          <div class="input-group">
+            <input type="number" id="targetSizeInput" min="1" placeholder="e.g., 500" class="input-field">
+            <span class="input-suffix">KB</span>
+          </div>
+          <p class="help-text small" id="sizeWarning" style="display: none; color: #3498db;">
+            PNG is lossless - size reduced by scaling dimensions
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button id="fixBtn" class="btn btn-primary">🔧 Process Image</button>
+          
+          <div id="downloadActions" class="action-buttons" style="display: none;">
+            <button id="copyBtn" class="btn btn-info btn-half">📋 Copy</button>
+            <button id="downloadBtn" class="btn btn-success btn-half">💾 Download</button>
+          </div>
+          <button id="resetBtn" class="btn btn-secondary">Upload New</button>
+        </div>
+
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message"></div>
+        
+        <!-- File Size Info -->
+        <div id="fileSizeInfo" class="file-size-info" style="display: none;">
+          <strong>Estimated Size:</strong> <span id="estimatedSize">-</span> KB
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
